@@ -66,7 +66,7 @@ struct PanelView: View {
         VStack(alignment: .leading, spacing: 18) {
             group(monitor.showsAllApps ? "All apps" : "Top apps", monitor.closableApps)
             if !monitor.otherApps.isEmpty {
-                group("Can't be closed here", monitor.otherApps)
+                group("Can't be closed", monitor.otherApps)
             }
         }
     }

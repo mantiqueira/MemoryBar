@@ -67,7 +67,7 @@ struct SystemMemory {
 
         let pages = Double(stats.internal_page_count) - Double(stats.purgeable_count)
             + Double(stats.wire_count) + Double(stats.compressor_page_count)
-        return pages * Double(getpagesize())
+        return pages * Double(vm_kernel_page_size)
     }
 
     private static func sysctl<T: BitwiseCopyable>(_ name: String, default fallback: T) -> T {

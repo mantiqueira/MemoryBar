@@ -15,13 +15,16 @@ The menu bar shows the percentage of memory in use. The panel stays neutral, and
 
 ## Install
 
-You need macOS 14 or later and Xcode (or its command line tools).
+You need macOS 14 or later, on Apple silicon or Intel.
 
-```bash
-scripts/build.sh --install
-```
+1. Download [MemoryBar.zip](https://github.com/mantiqueira/MemoryBar/releases/latest/download/MemoryBar.zip) and unzip it.
+2. Move **MemoryBar** to your Applications folder and open it.
+3. macOS says it cannot verify the app. Click **Done**.
+4. Open **System Settings > Privacy & Security**, scroll down to Security and click **Open Anyway**.
 
-This builds the app, copies it to `/Applications` and opens it. To start it with your Mac, open the panel, click the three dots and choose **Open at Login**.
+macOS asks this only the first time. It happens because the app is not notarized by Apple, which requires a paid developer account. If you prefer not to bypass the warning, build it yourself (see [Development](#development)).
+
+MemoryBar appears in the menu bar, not in the Dock. To start it with your Mac, open the panel, click the three dots and choose **Open at Login**.
 
 ## Close an app
 
@@ -39,7 +42,7 @@ Hover over an app and click **Close**. The app is asked to quit normally, so it 
 - **Status** follows the memory pressure reported by macOS, not the percentage. A Mac at 80% can be perfectly fine.
 - **Top apps** counts each app together with its helper processes. The total can exceed your physical memory because it includes compressed and swapped memory.
 - **Show All** lists everything running, including background tools that are not apps.
-- **Can't be closed here** groups macOS, background tools and apps that reopen by themselves. Hover over a row to see why.
+- **Can't be closed** groups macOS, background tools and apps that reopen by themselves. Hover over a row to see why.
 - **macOS** covers only software in the folders macOS protects. Everything else appears under its own name, and a process with no readable path appears as "Unidentified". The number is an estimate, because the system does not share exact figures for its own processes.
 - MemoryBar is not a security tool. An unfamiliar name is not proof of a problem, and a clean list is not proof of safety.
 
@@ -51,10 +54,14 @@ Hover over an app and click **Close**. The app is asked to quit normally, so it 
 
 ## Development
 
+You need Xcode, or its command line tools for everything except `--release`.
+
 ```bash
 swift build                                                      # compile
 swift test                                                       # run the tests
 scripts/build.sh                                                 # build build/MemoryBar.app
+scripts/build.sh --install                                       # build, copy to /Applications and open
+scripts/build.sh --release                                       # pack a zip for Apple silicon and Intel
 build/MemoryBar.app/Contents/MacOS/MemoryBar --print             # print current readings
 build/MemoryBar.app/Contents/MacOS/MemoryBar --snapshot docs     # render the README images with sample data
 ```
