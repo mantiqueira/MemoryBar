@@ -24,7 +24,7 @@ You need macOS 14 or later, on Apple silicon or Intel.
 3. macOS says it cannot verify the app. Click **Done**.
 4. Open **System Settings > Privacy & Security**, scroll down to Security and click **Open Anyway**.
 
-macOS asks this only the first time. It happens because the app is not notarized by Apple, which requires a paid developer account. If you prefer not to bypass the warning, build it yourself (see [Development](#development)).
+This is OK, don't worry. macOS shows it the first time because the app is not notarized by Apple, which requires a paid developer account.
 
 MemoryBar appears in the menu bar, not in the Dock. It starts with your Mac. To turn that off, open the panel, click the three dots and choose **Open at Login**.
 
