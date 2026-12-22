@@ -180,6 +180,18 @@ final class MemoryMonitor: ObservableObject {
         }
     }
 
+    /// Turns on Open at Login the first time the app runs, and never again, so turning it off sticks.
+    /// Waits until the app is in an Applications folder, because macOS remembers where it was.
+    func enableOpenAtLoginOnFirstLaunch() {
+        let key = "hasSetOpenAtLoginDefault"
+        let folders = FileManager.default.urls(for: .applicationDirectory, in: [.localDomainMask, .userDomainMask])
+        guard !UserDefaults.standard.bool(forKey: key),
+              folders.contains(where: { Bundle.main.bundlePath.hasPrefix($0.path + "/") }) else { return }
+        try? SMAppService.mainApp.register()
+        opensAtLogin = SMAppService.mainApp.status == .enabled
+        UserDefaults.standard.set(true, forKey: key)
+    }
+
     func setOpensAtLogin(_ enabled: Bool) {
         do {
             if enabled {

@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         setUpStatusItem()
         setUpPopover()
+        monitor.enableOpenAtLoginOnFirstLaunch()
         monitor.refreshApps()
         refresh()
 

@@ -26,7 +26,7 @@ You need macOS 14 or later, on Apple silicon or Intel.
 
 macOS asks this only the first time. It happens because the app is not notarized by Apple, which requires a paid developer account. If you prefer not to bypass the warning, build it yourself (see [Development](#development)).
 
-MemoryBar appears in the menu bar, not in the Dock. To start it with your Mac, open the panel, click the three dots and choose **Open at Login**.
+MemoryBar appears in the menu bar, not in the Dock. It starts with your Mac. To turn that off, open the panel, click the three dots and choose **Open at Login**.
 
 ## Close an app
 
